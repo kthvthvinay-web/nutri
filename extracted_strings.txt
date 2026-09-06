@@ -1,0 +1,7 @@
+str_settings===Settings
+str_language===Language
+str_close===Close
+str_select_language===Select Language
+str_english===English
+str===हिन्दी
+str_cancel===Cancel

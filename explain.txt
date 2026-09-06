@@ -1,0 +1,15 @@
+Here are the explanations you requested regarding the architectural and workflow redesign for NutriMonitor:
+
+1. **Why the current Hospital Registration page is incorrect:**
+   Currently, the Hospital registration page uses the exact same shared `RegisterScreen` as Patient and Doctor registrations. It lacks hospital-specific fields like Government/Private classification, License Number, City, State, Country, PIN Code, and Administrator Phone Number. Furthermore, the generic shared UI confusingly displays fields or contexts meant for individuals (like selecting a doctor) which makes no sense for a hospital entity.
+
+2. **Why the Doctor Registration workflow is incorrect:**
+   Right now, the Doctor registration doesn't properly connect the doctor to a designated Hospital entity. The hospital name is just stored as a loose text field instead of a hard relational link. A Doctor should search and select an actual registered Hospital from the database. When the doctor registers, an approval request must explicitly go to that specific Hospital rather than being lost in a global pool or relying on the Super Admin alone.
+
+3. **Why the Patient Registration workflow is incorrect:**
+   The patient registration currently has the patient pick a Doctor without filtering by Hospital. The correct hierarchical flow must be: Patient searches and selects a Hospital -> Patient views ONLY the Doctors belonging to that Hospital -> Patient selects a Doctor. This ensures proper data isolation and hierarchical management where a patient belongs to a specific Doctor within a specific Hospital.
+
+4. **Redesigned Architecture:**
+   - **Database Structure:** We will update the `User` entity to contain all necessary hospital-specific fields (like `city`, `hospitalType` storing Gov/Private, `adminName`, etc.) and ensure `connectedDoctorEmail` and `assignedHospitalEmail` represent strict relational mappings. Firebase synchronization will be updated to broadcast real-time doctor presence (ONLINE/OFFLINE) and session data across the network.
+   - **Registration Flow:** I will break the single `RegisterScreen` into three distinct workflows (Patient, Doctor, Hospital) using step-by-step UI patterns (e.g. searching for a hospital first, then filtering doctors).
+   - **Hospital Dashboard:** The `HospitalHomeScreen` will be completely overhauled into a modern Hospital Management System. It will feature real-time status cards (Total Doctors, Doctors Online, Total Patients), lists displaying pending doctor approvals, real-time doctor presence statuses, and a nested list allowing the hospital to view every patient assigned to their doctors.

@@ -1,0 +1,130 @@
+package com.example.data.model
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+@Entity(tableName = "users")
+data class User(
+    @PrimaryKey val email: String,
+    val name: String,
+    val role: String, // "ADMIN", "DOCTOR", "PATIENT"
+    val passwordHash: String,
+    val clinicSpecialty: String = "",
+    val hospitalName: String = "", // Added hospital name feature
+    val approved: Boolean = false, // Must be approved by admin if doctor, and by doctor if patient
+    val isSuspended: Boolean = false, // Can be stopped/removed by admin
+    val connectedDoctorEmail: String? = null, // For patients to store connected doctor
+    val isOnline: Boolean = false, // Doctor's online/offline status
+    // Activity Information
+    val dailySteps: Int = 0,
+    val walkingTimeSeconds: Int = 0,
+    val sittingTimeSeconds: Int = 0,
+    val standingTimeSeconds: Int = 0,
+    val joggingTimeSeconds: Int = 0,
+    val distanceKm: Double = 0.0,
+    val activityCalories: Int = 0,
+    // Nutrition Information
+    val mealsLoggedCount: Int = 0,
+    val caloriesConsumed: Int = 0,
+    val waterIntakeMl: Int = 0,
+    // Medical Information
+    val appointmentsCount: Int = 0,
+    val prescriptionsCount: Int = 0,
+    val consultationHistoryStr: String = "",
+    val heightCm: Float = 0f,
+    val weightKg: Float = 0f,
+    val lastUpdatedTime: Long = 0L,
+    val trackingEnabled: Boolean = false,
+    val age: Int = 28,
+    val gender: String = "Female",
+    val city: String = "San Francisco"
+)
+
+@Entity(tableName = "food_logs")
+data class FoodLog(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val patientEmail: String,
+    val foodName: String,
+    val weightGrams: Double,
+    val timestamp: Long = System.currentTimeMillis(),
+    val mealType: String, // "Breakfast", "Lunch", "Dinner", "Snack"
+    val isLate: Boolean = false
+) {
+    val formattedTime: String
+        get() = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(timestamp))
+    val formattedDate: String
+        get() = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date(timestamp))
+}
+
+@Entity(tableName = "chat_messages")
+data class ChatMessage(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val senderEmail: String,
+    val receiverEmail: String,
+    val message: String,
+    val timestamp: Long = System.currentTimeMillis(),
+    val attachmentPath: String? = null
+) {
+    val formattedTime: String
+        get() = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(timestamp))
+}
+
+@Entity(tableName = "call_sessions")
+data class CallSession(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val doctorEmail: String,
+    val patientEmail: String,
+    val status: String, // "REQUESTED", "ACTIVE", "COMPLETED", "REJECTED"
+    val requestedBy: String, // "PATIENT", "DOCTOR"
+    val roomName: String = "",
+    val timestamp: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "admin_requests")
+data class AdminRequest(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val doctorEmail: String,
+    val doctorName: String,
+    val requestType: String, // "CALLBACK" or "EMAIL"
+    val description: String,
+    val status: String = "PENDING", // "PENDING", "RESOLVED"
+    val timestamp: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "activity_sessions")
+data class ActivitySession(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val patientEmail: String,
+    val steps: Int,
+    val walkingTimeSeconds: Int,
+    val sittingTimeSeconds: Int,
+    val standingTimeSeconds: Int,
+    val joggingTimeSeconds: Int,
+    val distanceKm: Double,
+    val caloriesBurned: Int,
+    val timestamp: Long = System.currentTimeMillis()
+) {
+    val formattedDate: String
+        get() = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(Date(timestamp))
+    val formattedTime: String
+        get() = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(timestamp))
+}
+
+@Entity(tableName = "reminders")
+data class Reminder(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val doctorEmail: String,
+    val patientEmail: String,
+    val message: String,
+    val timestamp: Long = System.currentTimeMillis()
+) {
+    val formattedTime: String
+        get() = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(timestamp))
+    val formattedDate: String
+        get() = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(Date(timestamp))
+}
+
+

@@ -1,0 +1,113 @@
+Starting a Gradle Daemon, 1 busy Daemon could not be reused, use --status for details
+Reusing configuration cache.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException: Cannot invoke "ksp.com.intellij.openapi.application.Application.getService(java.lang.Class)" because the return value of "ksp.com.intellij.openapi.application.ApplicationManager.getApplication()" is null
+	at ksp.com.intellij.openapi.fileEditor.FileDocumentManager.getInstance(FileDocumentManager.java:35)
+	at ksp.com.intellij.openapi.fileTypes.BinaryFileTypeDecompilers.lambda$notifyDecompilerSetChange$1(BinaryFileTypeDecompilers.java:29)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:576:42 Unresolved reference 'str_english'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:591:42 Unresolved reference 'str'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:744:58 Unresolved reference 'str_registration_successful_waiting_for'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:766:64 Unresolved reference 'str_email_address'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:781:64 Unresolved reference 'str_password'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:801:60 Unresolved reference 'str_forgot_password'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:827:54 Unresolved reference 'str_secure_login'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:836:58 Unresolved reference 'str_new_to_the_platform'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:961:46 Unresolved reference 'str_create_account'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1025:68 Unresolved reference 'str_full_name'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1035:68 Unresolved reference 'str_email_address'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1046:68 Unresolved reference 'str_password'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1064:54 Unresolved reference 'str_hospital_assignment'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1107:79 Unresolved reference 'str_no_hospitals_found'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1119:54 Unresolved reference 'str_doctor_selection'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1161:79 Unresolved reference 'str_no_doctors_found_for_this_hospital'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1176:68 Unresolved reference 'str_specialization'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1187:54 Unresolved reference 'str_hospital_details'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1193:68 Unresolved reference 'str_hospital_name'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1211:80 Unresolved reference 'str_hospital_type'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1232:72 Unresolved reference 'str_reg_number'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1243:68 Unresolved reference 'str_medical_license_number'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1251:54 Unresolved reference 'str_contact_location'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1257:68 Unresolved reference 'str_hospital_email'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1268:68 Unresolved reference 'str_hospital_phone_number'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1279:68 Unresolved reference 'str_address'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1289:72 Unresolved reference 'str_city'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1297:72 Unresolved reference 'str_state'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1309:72 Unresolved reference 'str_country'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1317:72 Unresolved reference 'str_pin_code'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1326:54 Unresolved reference 'str_administration'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1332:68 Unresolved reference 'str_administrator_name'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1342:68 Unresolved reference 'str_administrator_phone'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1353:68 Unresolved reference 'str_website_optional'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1362:54 Unresolved reference 'str_security'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1368:68 Unresolved reference 'str_password'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:1385:68 Unresolved reference 'str_confirm_password'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:2418:50 Unresolved reference 'str_6_month_progress_analytics_meal_comp'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:5717:65 Unresolved reference 'str_no_messages_yet_nsend_a_message_to_s'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6133:60 Unresolved reference 'str_no_activity_recorded_yet_nenable_act'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6779:50 Unresolved reference 'str_overview'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6782:50 Unresolved reference 'str_doctor_management'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6785:50 Unresolved reference 'str_patient_directory'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6818:42 Unresolved reference 'str_hospital_analytics'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6883:62 Unresolved reference 'str_search_doctors_by_name_or_specialty'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6914:46 Unresolved reference 'str_no_doctors_found'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6975:54 Unresolved reference 'str_assigned'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6979:54 Unresolved reference 'str_pending'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:6983:54 Unresolved reference 'str_calls_today'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7005:62 Unresolved reference 'str_search_patients_by_name_or_id'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7034:58 Unresolved reference 'str_pending_approval'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7038:54 Unresolved reference 'str_assigned_to'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7047:46 Unresolved reference 'str_no_patients_found'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7074:60 Unresolved reference 'str_doctor_details'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7105:62 Unresolved reference 'str_contact_information'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7117:62 Unresolved reference 'str_work_statistics'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7128:54 Unresolved reference 'str_assigned_patients'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7150:58 Unresolved reference 'str_no_patients_assigned_to_this_doctor'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7222:60 Unresolved reference 'str_patient_overview'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7246:62 Unresolved reference 'str_health_profile'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7258:62 Unresolved reference 'str_recent_nutrition'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7261:66 Unresolved reference 'str_no_food_logs_available'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7274:62 Unresolved reference 'str_recent_activity'.
+e: file:///app/applet/app/src/main/java/com/example/MainActivity.kt:7277:66 Unresolved reference 'str_no_activity_sessions_available'.
+
+> Task :app:compileDebugKotlin FAILED
+w: Detected multiple Kotlin daemon sessions at 
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 41s
+9 actionable tasks: 2 executed, 7 up-to-date
+Configuration cache entry reused.

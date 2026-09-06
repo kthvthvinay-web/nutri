@@ -1,0 +1,8 @@
+{
+  "name": "Remix: NutriMonitor vinay latest",
+  "description": "A comprehensive clinic-integrated nutrition monitoring app connecting Patients, Doctors, and Admin for real-time diet logging, compliance coloring, chat, and call requests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,44 @@
+    // Dialog: System Settings
+    if (showSettingsDialog) {
+        var tempJitsiUrl by remember { mutableStateOf(viewModel.jitsiServerUrl.value) }
+        var saveStatus by remember { mutableStateOf("") }
+        
+        AlertDialog(
+            onDismissRequest = { showSettingsDialog = false },
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(imageVector = Icons.Default.Settings, contentDescription = null, tint = Slate600)
+                    Text(stringResource(R.string.str_system_settings_81), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = Slate900)
+                }
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = stringResource(R.string.str_video_consultation_s_206),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Slate700
+                    )
+                    Text(
+                        text = stringResource(R.string.str_specify_the_custom_j_207),
+                        fontSize = 11.sp,
+                        color = Slate500
+                    )
+                    
+                    OutlinedTextField(
+                        value = tempJitsiUrl,
+                        onValueChange = { 
+                            tempJitsiUrl = it
+                            saveStatus = ""
+                        },
+                        placeholder = { Text(stringResource(R.string.str_https___your_jitsi_s_82)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("jitsi_server_input"),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Blue600,
+                            unfocusedBorderColor = Slate300
+                        )
+                    )
